@@ -1,0 +1,47 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+
+
+import java.util.Scanner;
+
+/**
+ *
+ * @author Student
+ */
+public class JavaApplication139 {
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+car car1 = new car("Toyota", "Corolla", 2022, 4);
+
+        Motorcycle motorcycle =
+            new Motorcycle("Honda", "CBR", 2023, 600);
+         System.out.println("Car Details:");
+        car1.displayDetails();
+
+        System.out.println("\nMotorcycle Details:");
+        motorcycle.displayDetails();
+
+        System.out.println("\nRental Prices:");
+
+        System.out.println("Car: " +car1.calculateRentalPrice(3));
+
+        System.out.println("Motorcycle: " +motorcycle.calculateRentalPrice(3));
+
+        System.out.println("\nRental Price with Discount:");
+        System.out.println("Car with 10% discount: " +car1.calculateRentalPrice(3, 0.10));
+
+        System.out.println("\nUsing toString():");
+        System.out.println(car1);
+        System.out.println(motorcycle);
+    }
+        
+}    
+    
+

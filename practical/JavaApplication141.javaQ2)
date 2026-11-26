@@ -1,0 +1,66 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package javaapplication141;
+
+/**
+ *
+ * @author Student
+ */
+public class JavaApplication141 {
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        PrintedBook book = new PrintedBook(
+            101, "Java Programming", 2023,
+            "Ahmed Ali", 350
+        );
+
+        DigitalResource digital = new DigitalResource(
+            102, "Java E-Book", 2024,
+            "PDF", 25.5
+        );
+
+        System.out.println("===== Printed Book =====");
+        book.displayInfo();
+
+        System.out.println("\n===== Digital Resource =====");
+        digital.displayInfo();
+
+        // TODO 11: Calculate late fees for 5 days
+        System.out.println("\n===== Late Fees =====");
+        System.out.println("Book Late Fee: " +
+                           book.calculateLateFee(5) + " EGP");
+
+        System.out.println("Digital Late Fee: " +
+                           digital.calculateLateFee(5) + " EGP");
+
+        // TODO 12: Test overloaded method
+        System.out.println("\n===== Discounted Late Fee =====");
+        System.out.println("Book Fee with 10% discount: " +
+                           book.calculateLateFee(5, 10) + " EGP");
+
+        // TODO 13: Print both objects using println()
+        System.out.println("\n===== toString() =====");
+        System.out.println(book);
+        System.out.println(digital);
+
+        // TODO 14: Parent reference pointing to PrintedBook
+        System.out.println("\n===== Polymorphism =====");
+
+        PrintedBook item = new PrintedBook(
+            103, "OOP in Java", 2025,
+            "Mohamed Hassan", 400
+        );
+
+        System.out.println("Late Fee: " +
+                           item.calculateLateFee(5) + " EGP");
+    }
+    }
+    
+
