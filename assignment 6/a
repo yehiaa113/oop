@@ -1,1 +1,163 @@
+Q1)   (de el class)
+
+
+public class Student {
+    private String studentID;
+    private String studentName;
+    private double GPA;
+
+    public Student(String studentID, String studentName, double GPA) {
+        this.studentID = studentID;
+        this.studentName = studentName;
+        this.GPA = GPA;
+    }
+    public Student() {
+        this.studentID = "000";
+        this.studentName = "Unknown";
+        this.GPA = 0.0;
+    }
+    public String getStudentID() {
+        return studentID;
+    }
+    public void setStudentID(String studentID) {
+        this.studentID = studentID;
+    }
+    public String getStudentName() {
+        return studentName;
+    }
+    public void setStudentName(String studentName) {
+        this.studentName = studentName;
+    }
+
+    public double getGPA() {
+        return GPA;
+    }
+
+    public void setGPA(double GPA) {
+        this.GPA = GPA;
+    }
+    public boolean isHonorStudent() {
+        return GPA >= 3.5;
+    }
+}
+
+
+public class TestStudent {
+    public static void main(String[] args) {
+        Student s1 = new Student("2026101", "Alice", 3.7);
+        Student s2 = new Student();
+        s2.setGPA(3.8);
+        System.out.println("Student 1: ID=" + s1.getStudentID() + ", Name=" + s1.getStudentName() + ", GPA=" + s1.getGPA());
+        System.out.println("Is Honor Student? " + s1.isHonorStudent());
+        System.out.println("\nStudent 2: ID=" + s2.getStudentID() + ", Name=" + s2.getStudentName() + ", GPA=" + s2.getGPA());
+        System.out.println("Is Honor Student? " + s2.isHonorStudent());
+    }
+}
+
+
+
+
+Q2)   (class)
+public class BankAccount {
+    private String accountNumber;
+    private double balance;
+    public BankAccount() {
+        this.accountNumber = "0000";
+        this.balance = 0.0;
+    }
+    public BankAccount(String accountNumber, double balance) {
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+        } else {
+            System.out.println("Insufficient funds or invalid amount.");
+        }
+    }
+    public double getBalance() {
+        return balance;
+    }
+
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+}
+
+
+
+public class TestBankAccount {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount("12345", 1000.0);
+        account.deposit(500.0);
+        account.withdraw(300.0);
+
+        System.out.println("Account Number: " + account.getAccountNumber());
+        System.out.println("Final Balance: " + account.getBalance());
+    }
+}
+
+
+
+
+Q3)   (class)
+public class ArrayStatistics {
+    private float maxValue;
+    private float minValue;
+    public float getMaxValue() {
+        return maxValue;
+    }
+
+    public float getMinValue() {
+        return minValue;
+    }
+
+    public void findMaxMin(float[] values) {
+        if (values == null || values.length == 0) {
+            return;
+        }
+        maxValue = values[0];
+        minValue = values[0];
+
+        for (int i = 1; i < values.length; i++) {
+            if (values[i] > maxValue) {
+                maxValue = values[i];
+            }
+            if (values[i] < minValue) {
+                minValue = values[i];
+            }
+        }
+    }
+}
+
+import java.util.Scanner;
+
+public class TestArrayStatistics {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter the number of elements: ");
+        int n = input.nextInt();
+        float[] arr = new float[n];
+        System.out.print("Enter the array elements: ");
+        for (int i = 0; i < n; i++) {
+            arr[i] = input.nextFloat();
+        }
+        ArrayStatistics stats = new ArrayStatistics();
+        stats.findMaxMin(arr);
+        System.out.println("Maximum value: " + stats.getMaxValue());
+        System.out.println("Minimum value: " + stats.getMinValue());
+        
+        input.close();
+    }
+}
+
+
+
+
 
