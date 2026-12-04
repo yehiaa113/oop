@@ -1,1 +1,232 @@
+Q1)
+
+package javaapplication36;
+import java.util.Scanner;
+
+class Rectangle {
+    private double length;
+    private double width;
+    public Rectangle() {
+        length = 0;
+        width = 0;
+    }
+
+    public Rectangle(double length, double width) {
+        this.length = length;
+        this.width = width;
+    }
+    public double calculateArea() {
+        return length * width;
+    }
+    public boolean isSquare() {
+        return length == width;
+    }
+    public double getLength() {
+        return length;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter length: ");
+        double length = input.nextDouble();
+        System.out.print("Enter width: ");
+        double width = input.nextDouble();
+
+        Rectangle r = new Rectangle(length, width);
+
+        System.out.println("Length: " + r.getLength());
+        System.out.println("Width: " + r.getWidth());
+        System.out.println("Area: " + r.calculateArea());
+        System.out.println("Is Square? " + r.isSquare());
+
+    }
+}
+
+
+Q2)
+
+package javaapplication37;
+import java.util.Scanner;
+
+class Employee {
+    private String employeeName;
+    private int employeeID;
+    private double salary;
+    public Employee() {
+        employeeName = "";
+        employeeID = 0;
+        salary = 0;
+    }
+      public Employee(String employeeName, int employeeID,
+                    double salary) {
+        this.employeeName = employeeName;
+        this.employeeID = employeeID;
+        this.salary = salary;
+    }
+    public void increaseSalary(double percentage) {
+        salary = salary + (salary * percentage / 100);
+    }
+
+        public boolean isHighSalary() {
+        return salary > 10000;
+    }
+
+      public String getEmployeeName() {
+        return employeeName;
+    }
+
+    public int getEmployeeID() {
+        return employeeID;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter number of employees: ");
+          int n = input.nextInt();
+        input.nextLine();
+        Employee[] employees = new Employee[n];
+        for (int i = 0; i < n; i++) {
+            System.out.println("Employee " + (i + 1));
+
+            System.out.print("Enter name: ");
+            String name = input.nextLine();
+
+            System.out.print("Enter ID: ");
+            int id = input.nextInt();
+              System.out.print("Enter salary: ");
+              double salary = input.nextDouble();
+              input.nextLine();
+
+            employees[i] = new Employee(name, id, salary);
+        }
+        if (n > 0) {
+            System.out.print(
+                "Enter salary increase percentage for first employee: "
+            );
+            double percentage = input.nextDouble();
+
+            employees[0].increaseSalary(percentage);
+        }
+        System.out.println("\nEmployee Information:");
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("Name: "
+                    + employees[i].getEmployeeName());
+
+              System.out.println("ID: "
+                    + employees[i].getEmployeeID());
+
+            System.out.println("Salary: "
+                    + employees[i].getSalary());
+
+       System.out.println("High Salary? "
+                    + employees[i].isHighSalary());
+
+            System.out.println("--------------------");
+        }
+    }
+}
+
+
+Q3)
+
+package javaapplication38;
+import java.util.Scanner;
+
+class Movie {
+    private String movieTitle;
+    private String director;
+    private double rating;
+    public Movie() {
+        movieTitle = "";
+        director = "";
+        rating = 0;
+    }
+    public Movie(String movieTitle, String director,
+                 double rating) {
+        this.movieTitle = movieTitle;
+        this.director = director;
+        this.rating = rating;
+    }
+    public void updateRating(double newRating) {
+        rating = newRating;
+    }
+    public boolean isRecommended() {
+        return rating >= 7.5;
+    }
+    public String getMovieTitle() {
+        return movieTitle;
+    }
+
+    public String getDirector() {
+        return director;
+    }
+
+    public double getRating() {
+        return rating;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter number of movies: ");
+        int n = input.nextInt();
+        input.nextLine();
+        Movie[] movies = new Movie[n];
+        for (int i = 0; i < n; i++) {
+            System.out.println("Movie " + (i + 1));
+            System.out.print("Enter movie title: ");
+            String title = input.nextLine();
+            System.out.print("Enter director: ");
+            String director = input.nextLine();
+            System.out.print("Enter rating (0-10): ");
+            double rating = input.nextDouble();
+            input.nextLine();
+
+            movies[i] = new Movie(title, director, rating);
+        }
+        if (n > 0) {
+            System.out.print(
+                "Enter new rating for the first movie: "
+            );
+            double newRating = input.nextDouble();
+
+            movies[0].updateRating(newRating);
+        }
+        System.out.println("\nMovie Information:");
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("Title: "
+                    + movies[i].getMovieTitle());
+
+            System.out.println("Director: "
+                    + movies[i].getDirector());
+
+            System.out.println("Rating: "
+                    + movies[i].getRating());
+
+            System.out.println("Recommended? "
+                    + movies[i].isRecommended());
+
+            System.out.println("--------------------");
+        }
+
+    }
+}
 
